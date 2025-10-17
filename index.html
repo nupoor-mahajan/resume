@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nupoor Mahajan — Creative Resume</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #e3f6f5, #ffffff 40%, #bae8e8);
+      color: #1b1b2f;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .resume {
+      max-width: 900px;
+      margin: 60px auto;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    header {
+      background: linear-gradient(90deg, #272643, #2c698d);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+    }
+
+    header p { font-size: 1.05rem; opacity: 0.95; margin:6px 0 }
+
+    .contact-line { cursor: pointer; opacity:0.95 }
+    .contact-line span { text-decoration: underline dotted; }
+
+    .content {
+      padding: 40px 60px;
+    }
+
+    section { margin-bottom: 35px; }
+
+    h2 {
+      color: #2c698d;
+      border-left: 6px solid #bae8e8;
+      padding-left: 12px;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    ul { list-style: none; padding-left: 0; }
+
+    /* skill bars */
+    .skill-row { display:flex; align-items:center; gap:14px; margin:10px 0 }
+    .skill-name { width:200px; font-weight:600 }
+    .skill-bar { flex:1; height:12px; background:#f0fbfb; border-radius:999px; overflow:hidden }
+    .skill-fill { height:100%; width:0%; border-radius:999px; background: linear-gradient(90deg,#2c698d,#55a6c8); transition: width 900ms ease; }
+
+    ul li {
+      background: #f3fbfb;
+      margin: 10px 0;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+
+    ul li:hover { background: #e3f6f5; transform: translateX(5px); }
+
+    strong { color: #272643; }
+
+    .download-btn {
+      display: block; width: fit-content; margin: 40px auto;
+      padding: 12px 30px; background: linear-gradient(90deg, #2c698d, #272643);
+      color: #fff; font-weight: 600; border-radius: 10px; text-decoration: none;
+      transition: 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .download-btn:hover { transform: scale(1.05); background: linear-gradient(90deg, #272643, #1b1b2f); }
+
+    /* floating actions */
+    .fab {
+      position: fixed; right: 22px; bottom: 22px; display:flex; flex-direction:column; gap:10px;
+    }
+    .fab button {
+      border: none; background: linear-gradient(90deg,#2c698d,#272643); color:white; padding:12px 14px; border-radius:50px; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,0.18);
+    }
+
+    .toast { position: fixed; left:50%; transform:translateX(-50%); bottom: 100px; background:#272643; color:#fff; padding:10px 14px; border-radius:8px; opacity:0; pointer-events:none; transition:0.25s; }
+    .toast.show { opacity:1; pointer-events:auto }
+
+    @media (max-width: 768px) {
+      .content { padding: 25px; }
+      header h1 { font-size: 2rem; }
+      .skill-name { width:120px }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <header>
+      <h1>Nupoor Mahajan</h1>
+      <p>Frontend Developer | UI/UX Enthusiast | Productivity Tools Builder</p>
+      <p class="contact-line" id="contactCopy">📧 <span id="email">nupoor@example.com</span> &nbsp; | &nbsp; 📱 +91 98765 43210 &nbsp; | &nbsp; 🌐 <a href="https://github.com/nupoor" target="_blank" style="color:inherit;text-decoration:underline">github.com/nupoor</a></p>
+    </header>
+
+    <div class="content">
+      <section>
+        <h2>Education</h2>
+        <p><strong>Shah and Anchor Kutchhi Engineering College</strong> — B.Tech in Computer Engineering<br>Expected Graduation: 2026</p>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skills">
+          <div class="skill-row"><div class="skill-name">HTML / CSS</div><div class="skill-bar"><div class="skill-fill" data-level="95"></div></div></div>
+          <div class="skill-row"><div class="skill-name">JavaScript (ES6+)</div><div class="skill-bar"><div class="skill-fill" data-level="85"></div></div></div>
+          <div class="skill-row"><div class="skill-name">React</div><div class="skill-bar"><div class="skill-fill" data-level="75"></div></div></div>
+          <div class="skill-row"><div class="skill-name">Git & GitHub</div><div class="skill-bar"><div class="skill-fill" data-level="90"></div></div></div>
+          <div class="skill-row"><div class="skill-name">UI / UX</div><div class="skill-bar"><div class="skill-fill" data-level="70"></div></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul>
+          <li><strong>Productivity Tool</strong> — Web app integrating planner, task tracker & focus timer using HTML, CSS, and JS.</li>
+          <li><strong>Portfolio Website</strong> — React-based portfolio showcasing skills & projects.</li>
+          <li><strong>Smart Safety Jewelry</strong> — IoT-enabled wearable providing alerts & communication for women’s safety.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <ul>
+          <li><strong>Web Development Intern</strong> — Developed responsive interfaces and improved performance.</li>
+          <li><strong>Hackathon Participant</strong> — Built AI-driven climate-tech prototype under Meta & SL2 program.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Achievements</h2>
+        <ul>
+          <li>Participated in Youth Development for Climate Tech Bootcamp</li>
+          <li>Completed 11-day Machine Learning Crash Course</li>
+          <li>Worked on multiple hackathon prototypes using AI and IoT</li>
+        </ul>
+      </section>
+
+      <a href="resume.pdf" class="download-btn" id="downloadBtn" download>⬇️ Download Resume</a>
+    </div>
+  </div>
+
+  <div class="fab">
+    <button id="printBtn" title="Print resume">🖨️</button>
+    <button id="topBtn" title="Back to top">⬆️</button>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    // Copy email to clipboard + toast
+    const contact = document.getElementById('contactCopy');
+    const emailEl = document.getElementById('email');
+    const toast = document.getElementById('toast');
+    contact.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailEl.textContent.trim());
+        showToast('Email copied to clipboard');
+      } catch (e) {
+        showToast('Could not copy — please copy manually');
+      }
+    });
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(()=> toast.classList.remove('show'), 2200);
+    }
+
+    // Animate skill bars when in view
+    const fills = document.querySelectorAll('.skill-fill');
+    function animateSkills(){
+      fills.forEach(f => {
+        const level = f.getAttribute('data-level');
+        f.style.width = level + '%';
+      });
+    }
+    // Trigger on load and on scroll (once)
+    let skillsAnimated = false;
+    function onScrollCheck(){
+      if(skillsAnimated) return;
+      const skillsSection = document.querySelector('.skills');
+      const rect = skillsSection.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 80){
+        animateSkills();
+        skillsAnimated = true;
+      }
+    }
+    window.addEventListener('scroll', onScrollCheck);
+    window.addEventListener('load', onScrollCheck);
+
+    // Print and back-to-top
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+    document.getElementById('topBtn').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Download button feedback
+    document.getElementById('downloadBtn').addEventListener('click', (e)=>{
+      showToast('Resume download started');
+    });
+
+    // Accessibility: keyboard shortcut 'c' copies email
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase() === 'c'){
+        navigator.clipboard.writeText(emailEl.textContent.trim()).then(()=> showToast('Email copied (shortcut)'))
+        .catch(()=> showToast('Copy failed'));
+      }
+    });
+  </script>
+</body>
+</html>
